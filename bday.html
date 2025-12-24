@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 💙</title>
+<style>
+@font-face {
+  font-family: 'Baloo 2';
+  src: url('fonts/Baloo2-Regular.ttf') format('truetype');
+}
+body {
+  margin: 0;
+  height: 100vh;
+  background: #9ad9ff;
+  font-family: 'Baloo 2', cursive;
+  overflow: hidden;
+}
+.page { display: none; justify-content: center; align-items: center; height:100vh; flex-direction: column; }
+#cakePage { display: flex; flex-direction: column; align-items: center; position: relative; }
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 30px;
+  text-align: center;
+  width: 360px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  animation: popIn 1s ease;
+}
+h1 { color: #2b7cff; margin-bottom: 15px; }
+p { font-size: 18px; color: #444; min-height: 70px; }
+button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 30px;
+  background: #2b7cff;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+button:hover { transform: scale(1.05); }
+button.soft { background: #ff9ecb; }
+.float {
+  position: absolute;
+  font-size: 18px;
+  animation: floatUp 4s linear forwards;
+}
+@keyframes floatUp {
+  from { transform: translateY(0); opacity:1; }
+  to { transform: translateY(-100vh); opacity:0; }
+}
+@keyframes popIn {
+  from { transform: scale(0.8); opacity:0; }
+  to { transform: scale(1); opacity:1; }
+}
+/* Cake & candles */
+#cakeContainer { position: relative; margin-top:20px; width:200px; height:200px; }
+#cake { width: 100%; cursor: pointer; display:block; margin:0 auto; }
+.candle { width: 15px; height: 40px; background: url('images/can.png') no-repeat center; background-size: contain; position: absolute; }
+.lit { filter: drop-shadow(0 0 10px yellow); }
+/* Modal */
+.modal { display: none; position: fixed; inset:0; background: rgba(0,0,0,0.4); justify-content: center; align-items: center; z-index:10; }
+.modal-content { background:white; padding:30px; border-radius:25px; width:90%; max-width:500px; max-height:85vh; overflow-y:auto; animation: popIn 0.5s ease; }
+.close { float:right; font-size:28px; cursor:pointer; }
+.letter { line-height:1.7; margin-top:10px; }
+.gallery { display:grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr)); gap:10px; margin-top:20px; }
+.gallery img { width:100%; border-radius:20px; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: Cake -->
+<div id="cakePage" class="page">
+  <div id="cakeContainer">
+    <img id="cake" src="images/SC.png" alt="Cake">
+  </div>
+  <button id="nextPageBtn" style="display:none;">Next 🎉</button>
+</div>
+
+<!-- PAGE 2: Main interactive -->
+<div id="mainPage" class="page">
+  <div class="card">
+    <h1>Happy Birthday 💙</h1>
+    <p id="message">I made this just for you.</p>
+    <div class="buttons">
+      <button onclick="nextMessage()">CLICK ON MEEE (˶ᵔ ᵕ ᵔ˶)</button>
+      <button class="soft" onclick="openLetter()">CLICK ON ME ASWW ◝(ᵔᗜᵔ)◜</button>
+    </div>
+  </div>
+  <!-- Modal -->
+  <div id="letterModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeLetter()">×</span>
+      <h2>For You 💙</h2>
+      <p class="letter">
+        My pomboloi, Happiest of birthday to you, my beautiful girl.
+      </p>
+      <p class="letter">
+        I hope this day reminds you of just how important you are to me, honestly, words won't and will never be enough to express it. But I'll try for you anyways, because you deserve to hear it.
+      </p>
+      <p class="letter">
+        From the moment I met you, I've felt something inside my chest that I can't quite explain. It ain't just love, it's this deep constant feeling that I'm exactly where I need to be when I'm with you. I love your shy little sides, the moments where your sweet personalities shine in the tiniest gestures, the way you think about things, and even the things the world may see as 'flaws' I see as pieces of you that makes you unique and special. Those things, the glimpses of the real you, are what I fall for over and over again.
+      </p>
+      <p class="letter">
+        You make me want to be the best version of myself, not 'cause you're forcing me, but because I want to, for you.
+        You make me laugh the way I never thought I would, you make me feel things that I never thought was possible.
+      </p>
+      <p class="letter">
+        Anyways, for your birthday, I want to remind you how deeply loved you are, not just today, but every single day.
+        I want you to know that I notice every little thing you do, even the tiniest efforts don't go unnoticed, I appreciate you and the things you do.
+      </p>
+      <p class="letter">
+        Thank you for letting me see your heart, letting me into your world, and for letting me fall in love with you in a way that I thought wasn't possible.
+        I cannot wait to spend more time with you, laugh, dream, build together, something real, something ours.
+      </p>
+      <p class="letter">
+        Happy birthday, and merry Christmas my love. I hope 2026 brings you endless happiness, laughter, love and everything you've ever wanted.
+        And I promise, DOUBLE PINKY PROMISE, that as long as I'm around, I'll do everything in my power to make sure you feel the love and happiness you deserve.
+      </p>
+      <p class="letter">
+        I love you and I'm always proud of you baby.
+      </p>
+      <p class="letter">
+        Only yours,
+        Pudding ;>>
+      </p>
+
+      <div class="gallery">
+        <img src="images/jump.gif">
+        <img src="images/hop.gif">
+        <img src="images/pud.gif">
+      </div>
+    </div>
+  </div>
+  <!-- Music -->
+  <audio id="bgMusic" loop>
+    <source src="music/Pocoyo.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+// ---------- CAKE ----------
+let candleCount=0, maxCandles=17;
+const cake=document.getElementById("cake");
+const cakeContainer=document.getElementById("cakeContainer");
+const nextBtn=document.getElementById("nextPageBtn");
+const bgMusic = document.getElementById("bgMusic");
+
+cake.addEventListener("click", ()=>{
+  // Play music on first click
+  if(bgMusic.paused) bgMusic.play();
+
+  if(candleCount<maxCandles){
+    candleCount++;
+
+    const rect = cakeContainer.getBoundingClientRect();
+    const centerX = rect.width/2;
+    const centerY = rect.height/2;
+
+    let angle = (2 * Math.PI / maxCandles) * (candleCount-1);
+    let radius = 80; 
+
+    let candle = document.createElement("div");
+    candle.className="candle";
+    candle.style.left = `${centerX + radius * Math.cos(angle) - 7.5}px`;
+    candle.style.top = `${centerY + radius * Math.sin(angle) - 20}px`;
+
+    cakeContainer.appendChild(candle);
+
+    if(candleCount===maxCandles){
+      setTimeout(()=>lightCandles(),500);
+    }
+  }
+});
+
+function lightCandles(){
+  document.querySelectorAll(".candle").forEach(c=>c.classList.add("lit"));
+
+  const hbd = document.createElement("h2");
+  hbd.textContent = "🎉 HAPPYY BIRTHDAYYY MY SWEET GIRLLLL! 🎉";
+  hbd.style.color = "#ff2d95";
+  hbd.style.fontSize = "36px";
+  hbd.style.fontWeight = "bold";
+  hbd.style.position = "absolute";
+  hbd.style.top = "-140px";       
+  hbd.style.left = "50%";
+  hbd.style.transform = "translateX(-50%)";
+  hbd.style.whiteSpace = "nowrap";
+  hbd.style.textAlign = "center";
+
+  cakeContainer.appendChild(hbd);
+
+  nextBtn.style.display = "block";
+}
+
+nextBtn.addEventListener("click", ()=>{
+  document.getElementById("cakePage").style.display="none";
+  document.getElementById("mainPage").style.display="flex";
+});
+
+// ---------- MAIN PAGE ----------
+const messages = [
+  "I smile every time I think of you :>>>",
+  "For all the things my hands have held, the best by far is you >//<",
+  "Our souls shall forever be tangled",
+  "Thinking of you keeps me awake 👀",
+  "Dreaming of you keeps me asleep (っ- ‸ - ς)ᶻ 𝗓",
+  "Being with you keeps me alive ♡",
+  "Loved you yesterday, love you still, always have, always will ( ੭ ˘ ³˘)੭°｡⋆♡‧₊˚"
+];
+let index = 0;
+function nextMessage() {
+  document.getElementById("message").textContent = messages[index];
+  index = (index+1) % messages.length;
+  createFloat();
+}
+
+// Floating emojis
+function createFloat() {
+  const emojis = ["💙","😻","💖","🤍"];
+  const float = document.createElement("div");
+  float.className = "float";
+  float.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  float.style.left = Math.random()*100+"vw";
+  float.style.bottom = "0px";
+  float.style.fontSize = (16 + Math.random()*14)+"px";
+  float.style.animationDuration = (3 + Math.random()*2)+"s";
+  document.body.appendChild(float);
+  setTimeout(()=>float.remove(),4000);
+}
+
+// Letter modal
+function openLetter() {
+  document.getElementById("letterModal").style.display = "flex";
+  if(bgMusic.paused) bgMusic.play();
+}
+function closeLetter() {
+  document.getElementById("letterModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
